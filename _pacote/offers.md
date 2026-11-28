@@ -158,10 +158,10 @@ Use specific numbers, named customers, concrete outcomes, real timelines. Specif
 
 # Arquivos de referência (embutidos)
 
-Quando o texto acima mandar ler `references/<arquivo>`, use a seção com esse nome abaixo.
+Quando o texto acima mandar ler um arquivo de referência, use a seção com esse nome abaixo.
 
 
-## Arquivo: references/bonus-stacking.md
+## Arquivo: offers/references/bonus-stacking.md
 
 # Bonus Stacking
 
@@ -315,7 +315,7 @@ For each existing bonus on a current offer, ask:
 Most stuck offers have either zero bonuses or too many generic ones. The right move is usually: cut to 3–5 specific objection-closing bonuses, name each one clearly, and put defensible values on them.
 
 
-## Arquivo: references/examples.md
+## Arquivo: offers/references/examples.md
 
 # Worked Examples — Before/After Offers
 
@@ -534,7 +534,7 @@ Look at the changes side-by-side:
 The price is the comparison. The value is the offer.
 
 
-## Arquivo: references/guarantee-design.md
+## Arquivo: offers/references/guarantee-design.md
 
 # Guarantee Design
 
@@ -710,7 +710,7 @@ When auditing an offer with no guarantee (or a weak one), ask:
 Most offers don't have the wrong guarantee — they have *no* guarantee at all. Adding any guarantee is almost always a lift. Adding the right one is the lever.
 
 
-## Arquivo: references/offer-anatomy.md
+## Arquivo: offers/references/offer-anatomy.md
 
 # Offer Anatomy
 
@@ -917,7 +917,7 @@ Same delivery. Same person. Different offer. Different conversion.
 The point: most "we need to lower our price" conversations are actually "we have one of six components missing or weak" conversations.
 
 
-## Arquivo: references/offer-formats.md
+## Arquivo: offers/references/offer-formats.md
 
 # Offer Formats by Business Type
 
@@ -1161,7 +1161,7 @@ Two diagnostic questions:
 For worked examples by business type, see [examples.md](examples.md).
 
 
-## Arquivo: references/saas-offers.md
+## Arquivo: offers/references/saas-offers.md
 
 # SaaS Offers — the discount trap + worked examples
 
@@ -1281,7 +1281,7 @@ Notice what's *not* here: a coupon, a "% off," a slashed sticker price. Every on
 **The SaaS takeaway:** when conversion is stuck, your instinct will be to discount. Build the offer instead. Discount only to reward existing customers (upgrades, cross-sells) or in a real seasonal window — never to acquire a stranger you'll watch churn at 2×.
 
 
-## Arquivo: references/scarcity-urgency.md
+## Arquivo: offers/references/scarcity-urgency.md
 
 # Scarcity & Urgency
 
@@ -1460,7 +1460,7 @@ The order is:
 Scarcity is the close, not the offer.
 
 
-## Arquivo: references/value-equation.md
+## Arquivo: offers/references/value-equation.md
 
 # The Value Equation
 

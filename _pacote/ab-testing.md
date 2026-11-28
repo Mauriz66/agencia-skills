@@ -364,10 +364,10 @@ Over time, your playbook becomes a library of proven growth patterns specific to
 
 # Arquivos de referência (embutidos)
 
-Quando o texto acima mandar ler `references/<arquivo>`, use a seção com esse nome abaixo.
+Quando o texto acima mandar ler um arquivo de referência, use a seção com esse nome abaixo.
 
 
-## Arquivo: references/sample-size-guide.md
+## Arquivo: ab-testing/references/sample-size-guide.md
 
 # Sample Size Guide
 
@@ -649,7 +649,7 @@ If days < 7: Easy to run, consider running longer anyway
 **Duration check (illustrative):** with 2,000 participants required per arm and 1,000 eligible participants/day, two arms at 50/50 with full exposure require four days, not two. At 50% exposure they require eight days. With full exposure and 90/10 allocation, the smaller arm needs 20 days to reach 2,000. These are collection estimates; honor planned business cycles and the analysis stopping rule.
 
 
-## Arquivo: references/test-templates.md
+## Arquivo: ab-testing/references/test-templates.md
 
 # A/B Test Templates Reference
 

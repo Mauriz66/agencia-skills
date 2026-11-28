@@ -49,14 +49,31 @@ Prompts prontos para copiar e colar: `references/prompts.md`.
 
 Uma pasta por cliente, com o contexto que a IA não tem como adivinhar: modelo de negócio, ticket médio, margem, CPA/CPL alvo, o que já foi testado e falhou, restrições (nicho sensível, categoria especial de anúncio). Sem isso, toda análise vira genérica. Ao abrir uma conta pela primeira vez, pergunte esses dados e salve.
 
+## Skills de apoio (Claude Ads 2.x e marketingskills)
+
+Estas skills ficam na mesma pasta e entram como método, não como fluxo próprio. Leia a nota "Uso na agência" no topo de cada `ads-*`.
+
+| SOP da agência | Skill de apoio | Referência principal |
+|---|---|---|
+| 01 Auditoria | `ads-meta` | `ads/references/meta-audit.md`, `meta-ai-stack.md` |
+| 02 Criativos | `ads-creative`, `ad-creative` | `ads/references/meta-creative-specs.md` |
+| 03 Diagnóstico | `ads-monitor`, `ads-attribution` | `ads/references/conversion-tracking.md` |
+| 04 Subir campanha | `ads-optimize` (só rascunho) | `ads/references/mcp-integration.md` |
+| 05 Relatório | `ads-math` | `ads/references/benchmarks.md` |
+| 06 Rotina | `ads-monitor`, `ads-budget` | `ads/references/budget-allocation.md` |
+| Testes | `ads-test`, `ab-testing` | — |
+| Rastreamento (CAPI, mensagens) | `ads-server-side-tracking` | `ads/references/conversion-tracking.md` |
+
+O Claude Ads 2.x não dá nota de 0 a 100: a nota da conta é o health score da agência (`processos/health-score.md`). Benchmark só vale depois de conferir objetivo, região, tamanho da amostra e maturidade da conta (regra do próprio Claude Ads).
+
 ---
 
 # Arquivos de referência (embutidos)
 
-Quando o texto acima mandar ler `references/<arquivo>`, use a seção com esse nome abaixo.
+Quando o texto acima mandar ler um arquivo de referência, use a seção com esse nome abaixo.
 
 
-## Arquivo: references/01-auditoria.md
+## Arquivo: meta-ads-mcp/references/01-auditoria.md
 
 # SOP 1 — Auditoria de conta (cliente novo)
 
@@ -133,7 +150,7 @@ Cada afirmação do diagnóstico precisa apontar para um número dos blocos ante
 Ofereça exportar em PDF/documento para levar à reunião.
 
 
-## Arquivo: references/02-criativos.md
+## Arquivo: meta-ads-mcp/references/02-criativos.md
 
 # SOP 2 — Vencedores e novos ângulos
 
@@ -200,7 +217,7 @@ Isso é referência de conceito. Recriar layout de concorrente serve de ponto de
 - Se o cliente é de nicho sensível (saúde, finanças, emagrecimento), revise contra as políticas da Meta antes de produzir, não depois.
 
 
-## Arquivo: references/03-diagnostico.md
+## Arquivo: meta-ads-mcp/references/03-diagnostico.md
 
 # SOP 3 — Diagnóstico de queda de performance
 
@@ -266,7 +283,7 @@ Edição em campanha estável reinicia aprendizado. Se alguém mexeu em orçamen
 Se os dados não fecharem em uma causa, diga isso e proponha o teste que separa as hipóteses. Chutar causa é pior que admitir dúvida.
 
 
-## Arquivo: references/04-subir-campanha.md
+## Arquivo: meta-ads-mcp/references/04-subir-campanha.md
 
 # SOP 4 — Subir campanha via MCP
 
@@ -341,7 +358,7 @@ Quando um anúncio vence e você quer levá-lo para outro conjunto ou campanha, 
 > Pegue o ID da publicação do anúncio [nome/ID] e crie um anúncio no conjunto [nome] usando essa publicação existente, para manter a prova social.
 
 
-## Arquivo: references/05-relatorio.md
+## Arquivo: meta-ads-mcp/references/05-relatorio.md
 
 # SOP 5 — Relatório de cliente
 
@@ -374,7 +391,7 @@ Complemente com o que o MCP não sabe: o que a equipe fez no mês (campanhas lan
 Ofereça gerar em PDF ou documento formatado para envio.
 
 
-## Arquivo: references/06-rotina.md
+## Arquivo: meta-ads-mcp/references/06-rotina.md
 
 # SOP 6 — Rotina da agência
 
@@ -416,7 +433,7 @@ Mantenha as contas dos clientes vinculadas a **um** perfil que administra a BM, 
 Registre por escrito qual perfil autorizou o conector e quais BMs foram liberadas. Quando um cliente sai, revogue.
 
 
-## Arquivo: references/prompts.md
+## Arquivo: meta-ads-mcp/references/prompts.md
 
 # Prompts prontos
 

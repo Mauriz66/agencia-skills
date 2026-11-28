@@ -346,10 +346,10 @@ For headlines and CTAs, provide 2-3 options:
 
 # Arquivos de referência (embutidos)
 
-Quando o texto acima mandar ler `references/<arquivo>`, use a seção com esse nome abaixo.
+Quando o texto acima mandar ler um arquivo de referência, use a seção com esse nome abaixo.
 
 
-## Arquivo: references/ai-tells.md
+## Arquivo: copywriting/references/ai-tells.md
 
 # AI Tells: The Copy Blacklist
 
@@ -662,7 +662,7 @@ Patterns and evidence drawn from, and rewritten in our own words:
 For a broader word-level list used in content audits, see the seo-audit skill's `references/ai-writing-detection.md`.
 
 
-## Arquivo: references/copy-frameworks.md
+## Arquivo: copywriting/references/copy-frameworks.md
 
 # Copy Frameworks Reference
 
@@ -1098,7 +1098,7 @@ The mechanism: clear copy lets the *right* buyer self-qualify fast and the wrong
 **Practical rule:** if a reader has to pause to figure out what you mean, you've already lost. When forced to choose between a clever line and a clear one, ship the clear one, then use the tests above ("Now you can…", the Human Action Model, the Perception Gap) to make the clear line compelling too.
 
 
-## Arquivo: references/natural-transitions.md
+## Arquivo: copywriting/references/natural-transitions.md
 
 # Natural Transitions
 

@@ -323,10 +323,10 @@ The Changelog records how the document changed. **Learnings** records what the t
 
 # Arquivos de referência (embutidos)
 
-Quando o texto acima mandar ler `references/<arquivo>`, use a seção com esse nome abaixo.
+Quando o texto acima mandar ler um arquivo de referência, use a seção com esse nome abaixo.
 
 
-## Arquivo: references/brand-voice.md
+## Arquivo: product-marketing/references/brand-voice.md
 
 # Brand Voice
 

@@ -2,20 +2,28 @@
 
 Esta pasta é a **fonte oficial** das skills que os bots usam. Ela não depende de nenhum app nem de nenhum modelo: cada skill é uma pasta com `SKILL.md` (padrão aberto Agent Skills) e, quando precisa, `references/`.
 
-| Skill | Para quê |
-|---|---|
-| `meta-ads-mcp` | SOPs 01 a 06 da agência: auditoria, criativos, diagnóstico, subir campanha, relatório, rotina |
-| `ads-meta` | Auditoria Meta com 50 checagens |
-| `ads-budget` | Verba e lances |
-| `ads-creative` | Auditoria de criativos e fadiga |
-| `ads-math` | Contas: CPA, ROAS, ponto de equilíbrio, LTV:CAC |
-| `ad-creative` | Escrever ganchos, textos e variações de anúncio |
-| `copywriting` | Páginas e textos de venda |
-| `offers` | Montar oferta (equação de valor, garantia, bônus) |
-| `marketing-psychology` | Gatilhos e vieses aplicados |
-| `ab-testing` | Planejar e ler testes |
-| `product-marketing` | Gerar o `.agents/product-marketing.md` do cliente |
-| `criativo` | Motor de vídeos por código. **Só local**: fica fora do repositório público (`.gitignore`) |
+| Skill | Para quê | Fonte |
+|---|---|---|
+| `meta-ads-mcp` | SOPs 01 a 06 da agência e o mapa de qual skill usar em cada um | própria |
+| `ads` | Núcleo do Claude Ads: método de trabalho e as 38 referências (Meta, Google, medição, políticas, benchmarks) | Claude Ads |
+| `ads-meta` | Auditoria Meta: Pixel e CAPI, criativo, públicos, estrutura, automação | Claude Ads |
+| `ads-budget` | Verba, lances e escala | Claude Ads |
+| `ads-creative` | Auditoria de criativos e fadiga | Claude Ads |
+| `ads-math` | Contas: CPA, ROAS, ponto de equilíbrio, LTV:CAC, previsões | Claude Ads |
+| `ads-attribution` | Atribuição, janelas e conciliação entre plataformas | Claude Ads |
+| `ads-monitor` | Checagem diária ou semanal: ritmo de gasto, entrega, fadiga, rastreamento | Claude Ads |
+| `ads-server-side-tracking` | CAPI e eventos de servidor, inclusive venda por mensagem | Claude Ads |
+| `ads-test` | Desenho e leitura de testes | Claude Ads |
+| `ads-optimize` | Rascunho de mudança na conta (só aplica com aprovação) | Claude Ads |
+| `ad-creative` | Ganchos, textos e variações de anúncio | marketingskills |
+| `copywriting` | Páginas e textos de venda | marketingskills |
+| `offers` | Oferta (equação de valor, garantia, bônus) | marketingskills |
+| `marketing-psychology` | Gatilhos e vieses aplicados | marketingskills |
+| `ab-testing` | Planejar e ler testes | marketingskills |
+| `product-marketing` | Gera o `.agents/product-marketing.md` do cliente | marketingskills |
+| `criativo` | Motor de vídeos por código. **Só local**: fica fora do GitHub | própria |
+
+Versões em uso: [VERSOES.md](VERSOES.md). Última verificação de atualização: [ATUALIZACOES.md](ATUALIZACOES.md).
 
 ## Três jeitos de um bot usar, do mais simples ao mais automático
 
@@ -28,12 +36,26 @@ Esta pasta é a **fonte oficial** das skills que os bots usam. Ela não depende 
 2. No app de bots, crie o bot e preencha pela folha `clientes/<cliente>/CONFIG-OPENMAUSBOT.md`.
 3. Escolha um dos três jeitos acima para as skills. Se o caminho da pasta mudar (outro usuário), troque `~/Documents/agencia` nas Essências.
 
-## Atualizar
-As skills de terceiros (marketingskills e Claude Ads) vieram de repositórios abertos. Para puxar versões novas que estejam em `~/.claude/skills`, rode de dentro de `agencia/`:
-```
-python3 -I skills/_ferramentas/montar.py
-```
-Isso recopia as pastas e refaz os pacotes. Depois, para o GitHub ficar igual: `cd skills && git add -A && git commit -m "atualiza skills" && git push`. Edição feita direto aqui é sobrescrita pelo script: para mudar uma skill de forma permanente, mude a fonte ou tire o nome da lista `SKILLS` do script.
+## Atualizar (versões travadas)
+
+As skills de terceiros vêm direto do GitHub de cada projeto, numa versão **travada** em `_ferramentas/fontes.json`. Nada muda sozinho.
+
+1. **Ver se há versão nova** (só lê, não muda nada):
+   ```
+   python3 -I _ferramentas/verificar.py
+   ```
+   Escreve `ATUALIZACOES.md` com o que tem de novo, o link das notas da versão e o comando para atualizar. O bot Performance roda isso no dia 1 de cada mês.
+2. **Atualizar uma fonte**, depois de ler as notas:
+   ```
+   python3 -I _ferramentas/montar.py --atualizar claude-ads v2.2.0
+   ```
+   Baixa a versão, recopia as skills (só arquivos de texto: nenhum script das fontes é copiado ou executado), recoloca a nota de uso, refaz os pacotes e o `VERSOES.md`, e mostra o que mudou.
+3. **Conferir e testar:** `git diff`, e uma conversa de teste com um bot usando a skill nova.
+4. **Publicar:** `git add -A && git commit -m "atualiza skills" && git push`.
+
+Salto de versão grande (ex.: 2.x para 3.x) costuma mudar o formato: leia com calma e ajuste `fontes.json` (caminhos e lista de skills) se preciso. Para acrescentar ou tirar uma skill, edite a lista da fonte em `fontes.json` e rode `montar.py`.
+
+As skills próprias (`meta-ads-mcp`, `criativo`) são editadas direto na pasta delas; o script só refaz o pacote.
 
 ## Licença
 MIT. As skills de terceiros mantêm as licenças MIT originais: ver [THIRD_PARTY.md](THIRD_PARTY.md).

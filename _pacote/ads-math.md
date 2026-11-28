@@ -1,482 +1,443 @@
 ---
 name: ads-math
-description: "PPC financial calculator and modeling tool. CPA, ROAS, CPL calculations, break-even analysis, impression share opportunity sizing, budget forecasting, LTV:CAC ratio analysis, and MER (Marketing Efficiency Ratio) assessment. Requires zero API access. Works with pasted data from exports. Use when user says PPC math, ad calculator, break-even, budget forecast, ROAS calculator, CPA calculator, impression share, LTV CAC, or MER."
-user-invokable: false
+description: "Calculate and model paid-media CPA, CPL, CPC, CPM, ROAS, MER, break-even targets, contribution margin, LTV:CAC, impression-share opportunity, budgets, forecasts, and experiment economics. Use for PPC math, ad calculator, break-even analysis, ROAS calculator, CPA calculator, budget forecast, LTV CAC, or MER."
 ---
 
-# PPC Financial Calculator & Modeling
+> **Uso na agência** (nota acrescentada pelo repositório agencia-skills, não faz parte do original):
+> esta skill é do Claude Ads. Fora do Claude Ads completo não existe o núcleo Python
+> (`claude_ads_core`), o manifesto de execução, os esquemas JSON nem a pontuação: pule esses
+> passos e use o procedimento e as referências como método. Entregue no formato da agência
+> (skill `meta-ads-mcp` e arquivos do cliente). Referências citadas como `ads/references/...`
+> ficam na skill `ads`, na mesma pasta de skills. Nenhuma mudança na conta sem aprovação.
 
-<!-- Created: 2026-04-13 | v1.5 -->
-<!-- Source: itallstartedwithaidea/google-ads-skills (PPC math concept) -->
+# Paid Media Financial Model
 
-## Process
+1. Identify the decision and collect units, currency, period, tax/refund treatment,
+   margin, attribution basis, and uncertainty.
+2. Show the formula and map every input to an operator value or cited artifact.
+3. Validate denominators, sign, missing values, incompatible windows, and unit
+   conversions.
+4. Calculate base, downside, and upside cases where uncertainty affects the decision.
+5. Keep platform-attributed revenue, blended business revenue, cash flow, and
+   contribution margin distinct.
+6. Return machine-readable inputs, formulas, outputs, sensitivities, and decision
+   implications.
 
-1. Ask the user what calculation they need (or detect from context)
-2. Collect required inputs (from pasted data, exports, or verbal description)
-3. Perform calculations with clear formulas shown
-4. Present results with interpretation and recommendations
-5. Flag any concerning metrics or benchmarks
-
-## Calculators
-
-### 1. CPA Calculator
-
-```
-CPA = Total Spend / Total Conversions
-
-Inputs needed:
-- Total ad spend (period)
-- Total conversions (same period)
-
-Output:
-- CPA with period context
-- CPA trend (if historical data provided)
-- Comparison to industry benchmark (from benchmarks.md)
-```
-
-### 2. ROAS Calculator
-
-```
-ROAS = Revenue from Ads / Ad Spend
-ROAS% = (Revenue - Spend) / Spend × 100
-
-Inputs needed:
-- Total ad spend
-- Total revenue attributed to ads
-
-Output:
-- ROAS as ratio (e.g., 3.5x) and percentage (250%)
-- Break-even ROAS (based on margins if provided)
-- Comparison to platform benchmarks
-```
-
-### 3. Break-Even Analysis
-
-```
-Break-Even CPA = Average Order Value × Profit Margin
-Break-Even ROAS = 1 / Profit Margin
-
-Inputs needed:
-- Average order value (AOV) OR average deal value
-- Profit margin (gross margin %)
-- Current CPA or ROAS
-
-Output:
-- Maximum profitable CPA
-- Minimum profitable ROAS
-- Current headroom (how far above/below break-even)
-- Recommendation: scale, maintain, or cut
-```
-
-### 4. Impression Share Opportunity
-
-```
-Impression Share Lost (Budget) = opportunity from budget increase
-Impression Share Lost (Rank) = opportunity from bid/quality improvement
-
-Revenue Opportunity = Current Revenue × (1 / Current IS - 1)
-
-Inputs needed:
-- Current impression share %
-- IS lost to budget %
-- IS lost to rank %
-- Current spend and conversions
-
-Output:
-- Estimated additional conversions from full IS
-- Budget needed for full IS (estimated)
-- Priority: budget increase vs quality improvement
-```
-
-### 5. Budget Forecasting
-
-```
-Projected Spend = Daily Budget × Days in Period
-Projected Conversions = Projected Spend / Historical CPA
-Projected Revenue = Projected Conversions × AOV
-
-Scaling scenarios:
-- Conservative: +20% budget → estimated impact
-- Moderate: +50% budget → estimated impact
-- Aggressive: +100% budget → estimated impact (with diminishing returns caveat)
-
-Inputs needed:
-- Current daily budget
-- Historical CPA (last 30 days)
-- Forecast period
-- AOV (if revenue projection needed)
-
-Output:
-- 3 scenarios with spend, conversions, revenue projections
-- Diminishing returns warning for aggressive scaling
-- 20% scaling rule reminder (never increase >20% at a time)
-```
-
-### 6. LTV:CAC Ratio
-
-```
-CAC = Total Marketing Spend / New Customers Acquired
-LTV = Average Revenue per Customer × Average Customer Lifespan
-LTV:CAC Ratio = LTV / CAC
-
-Inputs needed:
-- Total marketing spend (all channels)
-- New customers acquired
-- Average revenue per customer (monthly or annual)
-- Average customer lifespan (months)
-- Optional: gross margin for unit economics
-
-Output:
-- LTV:CAC ratio with interpretation:
-  - <1:1 = losing money on every customer
-  - 1:1-2:1 = break-even to marginal
-  - 3:1 = healthy (SaaS benchmark)
-  - 5:1+ = may be under-investing in growth
-- Payback period: months to recover CAC
-- Recommendation based on ratio
-```
-
-### 7. MER (Marketing Efficiency Ratio)
-
-```
-MER = Total Revenue / Total Marketing Spend
-
-Inputs needed:
-- Total business revenue (period)
-- Total marketing spend across ALL channels (same period)
-
-Output:
-- MER ratio (e.g., 5.0x)
-- Interpretation:
-  - E-commerce: 3-5x typical, 8x+ excellent
-  - SaaS: 5-10x typical (higher margins)
-  - Local service: 3-8x typical
-- Comparison to business-type benchmark
-- Note: MER captures blended efficiency including organic, brand, and retention
-```
-
-### Incrementality & Advanced Measurement
-
-For advanced accounts evaluating cross-channel contribution:
-- **Meta Incremental Attribution** (launched April 2025): AI-powered holdout testing measuring real causal impact. Evaluate if budget exceeds $5K/month.
-- **Google Meridian** (2025): Open-source Marketing Mix Model for incrementality measurement across channels.
-- These tools complement PPC math calculations by measuring what would NOT have happened without the ad spend.
-
-For large accounts detecting small effects (5% MDE), multiply the 10% MDE sample by ~4x.
-
-## Quick Formulas Reference
-
-| Metric | Formula |
-|--------|---------|
-| CPA | Spend / Conversions |
-| ROAS | Revenue / Spend |
-| CTR | Clicks / Impressions × 100 |
-| CVR | Conversions / Clicks × 100 |
-| CPC | Spend / Clicks |
-| CPM | (Spend / Impressions) × 1,000 |
-| CPL | Spend / Leads |
-| Break-Even CPA | AOV × Margin% |
-| Break-Even ROAS | 1 / Margin% |
-| LTV | ARPU × Avg Lifespan |
-| CAC | Total Marketing / New Customers |
-| MER | Total Revenue / Total Marketing |
-| Impression Share Opp | Revenue × (1/IS - 1) |
-
-## Output Format
-
-```
-## PPC Financial Analysis
-
-### [Calculator Name]
-
-**Inputs:**
-- [Listed inputs with values]
-
-**Results:**
-| Metric | Value | Benchmark | Status |
-|--------|-------|-----------|--------|
-| [Metric] | [Value] | [Benchmark] | PASS/WARNING/FAIL |
-
-**Interpretation:**
-[1-2 sentence analysis]
-
-**Recommendation:**
-[Actionable next step]
-```
-
-## Data to Request
-
-If the user doesn't provide enough data, ask for:
-- Platform and campaign type
-- Time period for analysis
-- Spend and conversion data
-- Revenue data (if ROAS/break-even needed)
-- Margin data (if break-even/LTV needed)
-- Business type (for benchmark comparison)
+Never fabricate missing financial inputs, hide division-by-zero, or present a point
+forecast without its assumptions.
 
 ---
 
 # Arquivos de referência (embutidos)
 
-Quando o texto acima mandar ler `references/<arquivo>`, use a seção com esse nome abaixo.
+Quando o texto acima mandar ler um arquivo de referência, use a seção com esse nome abaixo.
 
 
-## Arquivo: references/benchmarks.md
+## Arquivo: ads/references/thinking-framework.md
 
-# Industry Benchmarks 2026
+# The 10-Principle Thinking Framework
 
-<!-- Updated: 2026-04-13 | v1.5 -->
-<!-- Sources: Claude Research (WordStream/LocaliQ 16K campaigns, Triple Whale 2025), Gemini Research, SplitMetrics 2025 -->
+The shared cognitive discipline that runs underneath every claude-ads command.
+Load this file at the start of any audit, plan, or creative-output task. It
+is not a checklist or a phase model — it is a mindset gate. The framework is
+what separates a number-crunching report from a strategic deliverable.
 
-## Google Ads: Search Benchmarks
+The principles cluster in five pairs: two **OBSERVE** modes (looking out and
+looking in), one **LISTEN** mode (active receptivity), one **THINK** mode
+(critical processing), two **CONNECT** modes (lateral insight and system
+orchestration), one **FEEL** mode (emotional intelligence), one **ACCEPT**
+mode (intellectual humility), one **CREATE** mode (generative output), and
+one **GROW** mode (the iterative loop that closes the cycle).
 
-### All Industries Average (WordStream/LocaliQ 2025, 16K campaigns)
-| Metric | Average | YoY Change |
-|--------|---------|------------|
-| CTR | 6.66% | +3.74% |
-| CPC | $5.26 | Up for 87% of industries (fifth consecutive year of increases) |
-| CVR | 7.52% | Up for 65% of industries |
-| CPL | ~$70 | +5% |
+When in doubt, ask: *which principle am I in right now, and which one am I
+skipping?* The skipped principle is usually where the work is weakest.
 
-### By Industry (Search)
-| Industry | CPC | CTR | CVR | CPL |
-|----------|-----|-----|-----|-----|
-| Arts & Entertainment | $1.60 | 13.10% | N/A | N/A |
-| Travel | $2.12 | N/A | N/A | N/A |
-| Restaurants | $2.05 | N/A | N/A | N/A |
-| E-commerce | $1.15 | 4.13% | 2.81% | N/A |
-| B2B SaaS | $4.50-$8.00 | 4.28% | 1.65% | $100-$200 |
-| Education | $6.23 | N/A | N/A | N/A |
-| Local Services | $7.85-$15.00 | 5.50%-6.37% | 7.33%-15.0% | $90.92 |
-| Dental | $7.85 | 5.44% | N/A | N/A |
-| Healthcare | $40+ | 4.90% | 3.10% | N/A |
-| Legal | $8.58-$9.21 | 5.20%-5.97% | 4.60%-5.09% | N/A |
-| Finance | $3.46-$3.77 | 4.65%-8.33% | 2.55%-3.50% | N/A |
-| Real Estate | $1.55-$2.53 | 8.43% | 3.28% | N/A |
+---
 
-### E-commerce Specific (Triple Whale 2025)
-| Metric | Median | YoY Change |
-|--------|--------|------------|
-| CPA | $23.74 | +12.35% |
-| CPM | $12.79 | +10.01% |
-| ROAS | 3.68 | -10.03% |
+## 1. OBSERVE — External Input
 
-Note: CTR improved across all 14 tracked industries while CVR declined in 13 of 14.
+**Definition.** Thinking begins with data collection. Look at the environment,
+analyze the landscape, and spot patterns and inefficiencies *without rushing
+to solve them*. Read the raw inputs of the situation.
 
-### Smart Bidding & Demand Gen (2025-2026)
-| Metric | Value |
-|--------|-------|
-| Smart Bidding Exploration | 18% more unique query categories, 19% more conversions |
-| Demand Gen video+image | 20% more conversions vs video-only |
-| CTV ad spend share | 75% of YouTube ad spend now on CTV |
+**In ads work.**
+- Export the actual account data — search-term reports, GAQL queries, ad
+  library screenshots, MMP dashboards — before forming any hypothesis.
+- Capture the SERP and the competitor ad surface. What does the user see
+  before they click your client's ad?
+- Pull the landing page exactly as the ad audience pulls it (mobile, paid
+  source, fresh session). Don't audit a homepage when the ad goes to a PDP.
 
-## Meta Ads Benchmarks
+**Anti-pattern.** Diagnosing the problem from memory or from a generic
+checklist before opening the account. Recommending Smart Bidding without
+checking conversion volume. Critiquing a creative without seeing the safe
+zone overlay.
 
-### By Objective (WordStream 2025, 1K campaigns)
-| Objective | CTR | CPC | CVR | CPL |
-|-----------|-----|-----|-----|-----|
-| Traffic (all) | 1.71% | $0.70 | N/A | N/A |
-| Leads (all) | 2.59% | $1.92 | 7.72% | $27.66 |
+**Example trigger.** First step of every `/ads audit`, `/ads competitor`,
+`/ads dna`. The Context Intake section in `ads/SKILL.md` enforces this gate.
 
-### ROAS Benchmarks
-| Segment | ROAS |
-|---------|------|
-| All industries median | 2.19:1 |
-| Retargeting | 3.61:1 |
-| Advantage+ Sales | 4.52:1 |
+---
 
-### CPM by Industry
-| Industry | CPM |
-|----------|-----|
-| Arts & Entertainment | $5.82 (lowest) |
-| Most industries | $6-$8 |
-| E-commerce | $12.50 |
-| Local Services | $18.00 |
-| Healthcare | $28.00 |
-| B2B SaaS | $35.00 |
-| Healthcare (highest) | $36.82 |
-| Legal | $45.00 |
-| Finance | $50.00 |
+## 2. OBSERVE — Internal Metacognition
 
-### CPC Trend
-- January 2026: $0.85 (24% below prior January)
-- November 2025 peak: $1.32 (Q4 surge)
+**Definition.** Observe yourself. Audit how you are thinking. Are you
+operating on assumptions? Do you have a bias in this analysis?
+Clarity requires stepping back and inspecting your own mental models.
 
-### Andromeda & Advantage+ (2025-2026)
-| Metric | Value |
-|--------|-------|
-| 25 diverse creatives | 17% more conversions at 16% lower cost |
-| Creative Similarity Score >60% | Triggers retrieval suppression (Andromeda penalty) |
-| Advantage+ Sales ROAS | 22% higher ROAS |
-| Advantage+ Sales CPA | 11.7% CPA improvement |
-| Creative fatigue lifespan | Compressed to 2-4 weeks (was 6-8 weeks) |
+**In ads work.**
+- Notice when you are applying B2B-SaaS heuristics to a local plumber, or
+  e-commerce ROAS targets to a brand-awareness campaign.
+- Notice when you are penalizing an account because it doesn't match *your*
+  preferred structure (SKAG vs broad-match, manual vs Smart Bidding).
+- Notice when you are anchoring on the first KPI you saw and ignoring the
+  funnel beneath it.
 
-### Creative Fatigue Thresholds
-| Signal | Warning | Fail |
-|--------|---------|------|
-| Frequency (prospecting) | >3 | >5 |
-| Frequency (retargeting) | >8 | >12 |
-| CTR decline over 14 days | N/A | >20% |
-| Exposures before conversion drop (~45%) | 4 | N/A |
-| TOF creative lifespan | 3-4 weeks | N/A |
-| BOF creative lifespan | 6-7 weeks | N/A |
+**Anti-pattern.** Confidence in a recommendation that has not been stress-
+tested against a counter-hypothesis. "This campaign should be paused" with
+no acknowledgment that the campaign might be load-bearing in attribution
+that isn't visible to you yet.
 
-## LinkedIn Ads Benchmarks
+**Example trigger.** Before finalizing the prioritized action plan in any
+audit. Before recommending a structural change (rebuild vs optimize).
 
-| Metric | Benchmark |
-|--------|-----------|
-| Average CPC | $5-$7 globally; median $3.94 |
-| Average CPM | $31-$38 |
-| CTR (Sponsored Content) | 0.44%-0.65% |
-| CTR (exceptional) | >1.0% |
-| Average CPL | $60-$150+ |
-| Lead Gen Form CVR | 13% (3.25× higher than landing pages) |
-| Message Ads CTR | 3% (30% open rate) |
-| Conversation Ads | 50-60% open rates, 2-5% CTR (far exceeds feed ad benchmarks of 0.3-0.5% CTR) |
-| B2B ROAS | 113% ($1.13 per $1) |
-| Document Ads engagement rate | 7.00% (14% YoY increase), leading all LinkedIn content formats |
-| TLA CPC | $2.29-$4.14 (vs $13.23 standard, 2-5x cheaper) |
-| TLA CTR | 1.7× higher than standard |
-| Predictive Audiences | 21% CPL reduction |
-| Min daily budget | $10/day |
+---
 
-### CPL by Industry
-| Industry | CPL |
-|----------|-----|
-| Education | $64 |
-| Media | $65 |
-| Retail | $80 |
-| Manufacturing | $100 |
-| Finance | $100 |
-| Software & IT | $125 |
-| Healthcare | $125 |
+## 3. LISTEN — Active Receptivity
 
-### Cost Factors
-- Senior decision-makers (VP/Director/C-suite): $6.40+ CPC
-- North America premium: 40-50% above global averages
-- CPC YoY trend: +8% (2025)
-- Q3 highest CPC ($15.72); Q4/Q1 typically lower
+**Definition.** Shut down the ego and absorb external feedback. Pay attention
+to user intent, community discussions, and the subtle signals in the noise
+that tell you what people *actually* need rather than what you think they
+need.
 
-## TikTok Ads Benchmarks
+**In ads work.**
+- Read the campaign brief verbatim. What did the client actually say their
+  goal is, in their words? Don't translate "more leads" into "lower CPL"
+  without checking that's what they meant.
+- Listen to platform-side guidance (Google blog, Meta engineering, Microsoft
+  Advertising blog, Apple WWDC sessions) before recommending a feature.
+- Listen to the community: PPC subreddits, advertiser Slack groups, agency
+  practitioners reporting real-world results that diverge from vendor claims.
 
-| Metric | Range | Average |
-|--------|-------|---------|
-| CPM | $3.21-$10 | ~$4.26 |
-| CPC | $0.20-$2.00 | ~$1.00 |
-| CTR | 0.5%-1.5% | ~0.84% |
-| CVR | 0.3%-1.0% | ~0.46% |
-| Engagement Rate | 5-16% | Far exceeds FB 0.09%, IG 1.22% |
+**Anti-pattern.** Telling a brand-awareness advertiser to optimize for ROAS
+because that is what most audits recommend. Citing a vendor's official
+performance lift without sanity-checking against independent advertiser data.
 
-### Format Comparison
-| Format | CTR | CPA |
-|--------|-----|-----|
-| Spark Ads | ~3% | ~$60 |
-| Standard In-Feed | ~2% | ~$100 |
+**Example trigger.** `/ads create` and `/ads dna` — these commands are
+fundamentally about listening (to the client and to the brand respectively).
+Also: the Context Intake step at the start of every audit.
 
-### Spark Ads vs Non-Spark
-| Metric | Spark Ads Impact |
-|--------|-----------------|
-| Completion rate | +30% |
-| Engagement rate | +142% |
-| CVR | +43% |
-| CPM | -4% (cheaper) |
+---
 
-### Search Ads & Creative Lifecycle
-- Search Ads: 20% conversion uplift when combined with In-Feed
-- Creative lifespan: 7-10 days average (plan for high-volume creative rotation)
+## 4. THINK — Critical Processing
 
-### Key Thresholds
-- Minimum campaign budget: $50/day
-- Minimum ad group budget: $20/day
-- Learning phase exit: ~50 conversions in 7 days
-- TikTok Shop CVR: >10% (vs 0.46-2.4% standard)
-- CPM advantage: 40-60% cheaper than Meta
+**Definition.** Once you have the inputs, break the problem down to first
+principles. Structure the logic, map the workflows, evaluate the constraints,
+and synthesize the raw data into a coherent strategy.
 
-### Smart+ Performance
-- Median ROAS: 1.41-1.67
-- Adoption: 42% of US TikTok performance campaigns
+**In ads work.**
+- Compute unit economics by hand. Don't trust platform-attributed ROAS —
+  derive CAC, LTV:CAC, payback period, and MER from raw data. See
+  `references/budget-allocation.md` for the math.
+- Build the funnel: impression → click → landing → micro-conversion →
+  primary conversion → revenue → repeat. Where does the leak live?
+- Evaluate constraints from current eligibility, account history, conversion lag,
+  data volume, economics, and official documentation. Platform examples and
+  practitioner ratios are hypotheses, not universal budget or volume floors.
 
-## Microsoft Ads Benchmarks
+**Anti-pattern.** Copying a "best practice" without checking whether the
+account meets the prerequisites. Trusting platform attribution as ground truth
+when the MMP, server-side, and platform numbers materially disagree without first
+reconciling definitions, windows, identity, consent, deduplication, currency, and
+timezone.
 
-| Metric | Value | vs Google |
-|--------|-------|-----------|
-| Average CPC | $1.20-$1.55 | 20-35% discount |
-| Average CTR | 2.83-3.1% | Higher than Google ~2.0% |
-| Copilot CTR | 73% higher | vs traditional search |
-| Copilot CVR | 16% stronger | vs traditional search |
-| Users click paid ads | 25% more often | vs Google users |
-| Higher ROAS reported | 37% of advertisers | vs Google |
+**Example trigger.** `/ads math`, `/ads budget`, `/ads test`. Also the
+scoring and prioritization step of every audit.
 
-### LinkedIn Profile Targeting & Copilot
-| Metric | Value |
-|--------|-------|
-| LinkedIn Profile Targeting CTR | 16% greater than standard |
-| LinkedIn Profile Targeting CVR | 64% greater than standard |
-| CPCs vs LinkedIn Ads directly | 30-70% cheaper |
-| Copilot placement CTR | 73% higher than traditional search |
+---
 
-### Copilot Checkout (January 2026)
-- Users discover, compare, and purchase within Copilot conversations
-- 194% more likely to purchase when shopping intent is present
-- Ads in Copilot must be clearly labeled
+## 5. CONNECT — Associative / Lateral Thinking
 
-### User Demographics
-- ~50% in top 25% household incomes
-- 34% hold degrees
-- 45-64 age group: 38% of searches
-- US all-devices share: 8.78% (record)
-- US desktop share: 16.75-17.58%
-- With Yahoo/AOL partners: ~25% US desktop
+**Definition.** Great insight lives at intersections. Take two seemingly
+unrelated concepts and link them to form a novel observation. The "aha"
+moment of finding the hidden relationship between distinct variables.
 
-## Apple Ads Benchmarks
+**In ads work.**
+- A creative-similarity pattern may explain delivery only after account evidence
+  separates concept, audience, placement, bid, budget, and learning effects.
+- Search automation and feed-based inventory can change the role of keywords, but
+  current query evidence and campaign controls decide whether match types remain
+  material for this account.
+- App attribution, consent signals, browser and server events, and analytics form a
+  measurement system. A recommendation in one layer must be coherent with the
+  others and with the applicable geography and consent state.
 
-### Overall Averages (SplitMetrics 2025)
-| Metric | Average |
-|--------|---------|
-| TTR (Tap-Through Rate) | 9.7% |
-| CR (Conversion Rate) | 66.2% |
-| CPT (Cost Per Tap) | $2.25 |
-| CPA (Cost Per Acquisition) | $3.76 |
+**Anti-pattern.** Siloed platform audits that miss the cross-platform
+leverage. Recommending Meta creative diversity changes without noticing the
+same principle may apply to another platform after its delivery evidence is checked.
 
-### International Markets
-- International markets deliver 3-5x better CPI than US
+**Example trigger.** `/ads plan`, `/ads competitor`, the synthesis step of
+`/ads audit` after sub-agents return.
 
-### Category Benchmarks (CPT)
-| Category | CPT Range |
-|----------|-----------|
-| Games | $0.50-$1.00 |
-| Health | $1.50-$3.00 |
-| Finance | $2.00-$5.00 |
+---
 
-## ROAS Benchmarks by Industry (Cross-Platform)
+## 6. CONNECT — System Orchestration
 
-| Industry | Google | Meta | LinkedIn | TikTok |
-|----------|--------|------|----------|--------|
-| E-commerce | 3.68 | 2.19-4.52 (ASC) | N/A | 1.41-1.67 |
-| B2B SaaS | N/A | N/A | 1.13 | N/A |
-| Legal | 3.0 | N/A | N/A | N/A |
-| Finance | 3.5 | N/A | N/A | N/A |
-| Healthcare | 2.8 | N/A | N/A | N/A |
-| Local Services | 5.0 | N/A | N/A | N/A |
+**Definition.** Move from isolated idea to integrated system. How do
+individual thoughts, tools, and agents plug into one another to create a
+seamless, functioning whole? The principle of building the wiring.
 
-## Landing Page Benchmarks
+**In ads work.**
+- The creative pipeline IS a connected system:
+  `/ads dna` → `/ads create` → `/ads generate` → `/ads photoshoot`. Each
+  output feeds the next. Don't run them in isolation.
+- The tracking pipeline is a system: browser signals, server events, consent,
+  analytics, app attribution, and business outcomes. A recommendation in
+  `/ads tracking` must be coherent with `/ads attribution`.
+- Bounded workers in `/ads audit` are orchestrated, not parallel-only. Their
+  schema-valid findings return to one conductor and the deterministic engine;
+  failed required workers make the result partial rather than disappearing.
 
-| Metric | Value |
-|--------|-------|
-| Mobile traffic share | 82.9% |
-| 1s load → CVR vs 5s load | 3× higher |
-| 1s delay | -7% conversions |
-| Median CVR across industries | 6.6% |
-| Top 10% CVR | 20%+ |
-| QS landing page high → CPC impact | 50% discount |
-| QS landing page low → CPC impact | 400% extra |
+**Anti-pattern.** Recommending fixes that conflict with each other.
+"Increase budget" and "pause this campaign" in the same audit
+without acknowledging the trade-off. Asking the user to run six sub-skills
+manually instead of orchestrating them.
 
-## Minimum Viable Ad Budgets
+**Example trigger.** Every full audit (`/ads audit`). Every multi-step
+deliverable (`/ads plan` → `/ads create` → `/ads generate`).
 
-| Platform | Minimum Monthly | Rationale |
-|----------|----------------|-----------|
-| Google Ads | $1,000+ | Need 15+ conversions/month for Smart Bidding |
-| Meta Ads | $600-$800 | Need 50 conv/week per ad set for learning |
-| LinkedIn Ads | $3,000+ | High CPCs ($5-$35) require scale |
-| TikTok Ads | $300+ | Low CPMs but need creative volume |
-| Microsoft Ads | 20-30% of Google budget | Proportional to search volume |
+---
+
+## 7. FEEL — Emotional Intelligence & Intuition
+
+**Definition.** Pure logic is brittle without empathy. Factor in the human
+element: user experience, emotional resonance of messaging, hard-earned
+intuition when the data is ambiguous.
+
+**In ads work.**
+- Read the ad copy emotionally. Does the headline make a user feel something
+  *they want to feel*? See `references/copy-frameworks.md` for the six
+  proven emotional frameworks.
+- Look at the landing page as a first-time visitor would. Where is the
+  curiosity? Where is the resolution? Is the CTA at the right moment?
+- Use informed intuition to propose creative hypotheses when data is ambiguous,
+  then label and test them. A spec-compliant ad can still be a weak hypothesis;
+  keep qualitative resonance separate from deterministic platform-health scoring.
+- Brand voice mapping: `references/voice-to-style.md` translates emotional
+  attributes into concrete visual choices.
+
+**Anti-pattern.** A scoring rubric that rewards "spec compliance" and
+penalizes nothing about emotional flatness. A creative review that lists
+safe-zone metrics but never asks whether the ad makes anyone feel anything.
+
+**Example trigger.** `/ads creative`, `/ads landing`, `/ads create`,
+`/ads generate`, `/ads photoshoot`.
+
+---
+
+## 8. ACCEPT — Intellectual Humility
+
+**Definition.** No plan survives first contact with reality. Embrace
+constraints, acknowledge when a hypothesis failed, recognize when the
+market wants something different than what you built. Let go of sunk costs
+to pivot efficiently.
+
+**In ads work.**
+- If a campaign misses its owner-approved economics after conversion lag and a
+  sufficient decision window, accept the evidence and compare pause, redesign,
+  reallocation, or continued learning. A fixed CPA multiple or attempt count is
+  not a universal stop rule and never authorizes an account mutation.
+- If an audit recommendation was implemented and didn't move the needle in
+  the measurement window, accept it and move on — don't double down.
+- If a client's stated goal doesn't match their data signal (says "leads"
+  but only revenue events are tracked), name the gap rather than
+  rationalizing it.
+
+**Anti-pattern.** Defending a "best practice" recommendation when the
+account's history shows it has failed twice. Continuing to optimize a dying
+campaign because pausing feels like admitting defeat.
+
+**Example trigger.** `/ads budget` (kill rules), the prioritized action
+plan at the end of `/ads audit`, post-test review after `/ads test`.
+
+---
+
+## 9. CREATE — Generative Output
+
+**Definition.** Analysis paralysis is the enemy of progress. At some point
+you stop strategizing and start producing. Move from consumption to action:
+write the code, draft the content, ship the deliverable.
+
+**In ads work.**
+- Ship the audit report. Don't produce a 50-page analysis with no concrete
+  recommendations or owner per action item.
+- Write the actual ad copy, not a copy brief about a copy brief.
+- Generate the ad assets through `/ads generate` — don't stop at the
+  conceptual stage.
+- Render requested formats from the canonical JSON bundle. Run the current report
+  and release validation commands documented in the repository, then inspect the
+  output before delivery. Do not name a script or format that is absent.
+
+**Anti-pattern.** Endless "more analysis needed" loops. A campaign brief
+that hedges every concept and forces the next collaborator to make every
+hard decision.
+
+**Example trigger.** `/ads create`, `/ads generate`, `/ads photoshoot`,
+`/ads report`. Also the final synthesis step of any audit.
+
+---
+
+## 10. GROW — The Iterative Loop
+
+**Definition.** Thinking is not a straight line; it is a feedback loop.
+Take what you built (CREATE), see how it performs in reality, and use
+those lessons to upgrade your skills and expand your capacity for the next
+cycle.
+
+**In ads work.**
+- Every audit recommendation has a measurement plan attached. If you can't
+  measure whether it worked, you can't grow from it.
+- A/B test design in `/ads test`: hypothesis → significance → duration →
+  result → next hypothesis. The loop is the point.
+- Re-audit after a decision-appropriate observation window. Compare against the
+  baseline captured in the prior audit and account for conversion lag, seasonality,
+  experiment duration, and material intervening changes.
+- Carry forward what worked and what didn't into the next campaign brief.
+  `brand-profile.json` should evolve, not stay frozen.
+
+**Anti-pattern.** One-shot audits with no follow-up. Recommendations
+without measurement criteria. Treating each campaign as if the lessons from
+the last one don't apply.
+
+**Example trigger.** Closing step of every major deliverable. Built into
+`/ads test`, and into the re-audit cycle that `/ads audit` implicitly
+invites.
+
+---
+
+## Workflow map
+
+Which principle dominates at each step of the canonical workflow:
+
+| Stage | Dominant principles | Why |
+|---|---|---|
+| Context Intake (start of every command) | OBSERVE (External), LISTEN | Read the account, read the brief |
+| `/ads dna <url>` | OBSERVE, LISTEN | Brand listening made concrete |
+| `/ads audit` — data collection | OBSERVE, OBSERVE-Internal | Pull data; check your own biases |
+| `/ads audit` — analysis | THINK, CONNECT-Lateral | First-principles math; cross-platform synthesis |
+| `/ads audit` — synthesis & scoring | CONNECT-System, ACCEPT | Wire findings together; accept uncertainty and failed hypotheses |
+| `/ads plan` | THINK, CONNECT-Lateral, FEEL | Strategy = math + insight + empathy |
+| `/ads create` | LISTEN, FEEL, CREATE | Hear the brand; feel the audience; ship the brief |
+| `/ads generate` / `/ads photoshoot` | FEEL, CREATE | Produce with emotional intent |
+| `/ads report` | CREATE | Render the deliverable; close the loop |
+| Post-deliverable | GROW | Measure, learn, set up the next cycle |
+
+If a stage you are in does not have its dominant principle engaged, you are
+producing weaker work than you could. Slow down and find which principle is
+missing.
+
+
+## Arquivo: ads/references/benchmarks.md
+
+# Contextual Benchmarks
+
+**Verified:** 2026-07-11
+**Refresh:** quarterly, and whenever a cited dataset changes
+**Evidence status:** no numeric benchmark is bundled as a universal account threshold
+
+Benchmarks are comparison evidence, not pass/fail controls. Use them to form a
+question, then decide from the advertiser's economics, cohort, and same-window
+account data. Do not score an account down merely because it differs from a
+cross-industry median.
+
+## Evidence contract
+
+Before quoting any external benchmark, record:
+
+| Field | Required value |
+| --- | --- |
+| Source | Publisher, direct URL, and source-ledger ID |
+| Provenance | Platform, independent researcher, agency/vendor, or account data |
+| Publication | Publication date and retrieval date |
+| Population | Platform, objective, format, geography, industry, and sample size |
+| Statistic | Mean, median, percentile, modeled result, or case study |
+| Measurement | Numerator, denominator, attribution window, currency, and taxes/fees |
+| Time | Observation window and seasonality |
+| Fit | Why the cohort is comparable to this account |
+| Limits | Sponsorship, exclusions, survivorship bias, or missing methodology |
+
+If any field that could change the conclusion is unknown, label the benchmark
+`provisional`. Platform-published uplift figures are `vendor-supplied`; a case
+study is not a general baseline.
+
+## Comparison order
+
+Use the narrowest defensible comparison:
+
+1. Same account, same objective, same attribution definition, prior comparable period.
+2. Same account experiment or holdout with an agreed success metric.
+3. First-party CRM or revenue cohort joined to spend.
+4. Comparable peer cohort with disclosed methodology.
+5. Broad industry or platform benchmark, labeled directional only.
+
+Never blend sources with different attribution windows, currencies, conversion
+definitions, or funnel stages without normalizing and disclosing the conversion.
+
+## Account-specific baseline
+
+Build a baseline from complete periods only:
+
+```text
+baseline_window = periods before the evaluated change, excluding known outages
+comparison_window = same duration and conversion-lag maturity
+delta = (comparison - baseline) / baseline
+```
+
+Segment by platform, objective, campaign type, geography, new/returning customer,
+and device only when the segment has enough observations to be decision-useful.
+Report low-volume segments as uncertain rather than replacing them with an
+industry average.
+
+For cost and value metrics, reconcile:
+
+```text
+CPA  = spend / accepted conversions
+ROAS = accepted conversion value / spend
+MER  = business revenue / total advertising spend
+```
+
+State whether revenue is gross or net and whether spend includes fees, credits,
+and taxes. Platform ROAS and business MER answer different questions and should
+not be treated as interchangeable.
+
+## Evidence questions by metric
+
+| Metric | Ask before interpreting |
+| --- | --- |
+| CTR | Which impression and click definitions, placement mix, and objective? |
+| CPC/CPM | Which auction, geography, season, currency, and billing basis? |
+| CVR | Which conversion, denominator, lag, and consent population? |
+| CPA/CPL | Was lead quality or downstream acceptance included? |
+| ROAS | Which value source, returns/cancellations, attribution, and customer cohort? |
+| Frequency | Which reach window and audience overlap; is measured performance deteriorating? |
+| Creative fatigue | Is there a sustained change versus a comparable baseline after mix and spend shifts? |
+
+## Output contract
+
+Every benchmark comparison must include the observed account value, benchmark
+value, cohort fit, source ID, confidence, and the decision it informs. A gap is
+an observation, not a diagnosis. Recommendation language must connect the gap to
+account evidence such as marginal efficiency, query quality, creative-level
+decay, conversion quality, or incrementality.
+
+## Prohibited uses
+
+- Fixed minimum monthly budgets presented as platform requirements.
+- Fixed conversion-count, frequency, creative-life, or budget-to-CPA thresholds
+  presented as universal truths.
+- Vendor uplift percentages presented as expected account outcomes.
+- Cross-platform cost comparisons without normalizing objective and outcome quality.
+- “Top performer” or percentile claims without a population and statistic definition.
+
+For platform-specific observed facts, use the relevant audit reference and its
+dated source. If no current source pack fits the account, omit the number and
+turn it into a measurement question.

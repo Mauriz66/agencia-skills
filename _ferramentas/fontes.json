@@ -1,0 +1,90 @@
+{
+  "_leia": "Fonte de cada skill e a versão travada. Para atualizar uma fonte: troque 'versao' (ou rode montar.py --atualizar <fonte> <tag>) e depois montar.py. 'propria' = a pasta neste repositório é a fonte; nunca é sobrescrita.",
+  "fontes": {
+    "claude-ads": {
+      "repo": "AgriciDaniel/claude-ads",
+      "versao": "v2.1.0",
+      "licenca": "MIT",
+      "nota_de_uso": true,
+      "skills": {
+        "ads": "ads",
+        "ads-meta": "skills/ads-meta",
+        "ads-budget": "skills/ads-budget",
+        "ads-creative": "skills/ads-creative",
+        "ads-math": "skills/ads-math",
+        "ads-attribution": "skills/ads-attribution",
+        "ads-monitor": "skills/ads-monitor",
+        "ads-server-side-tracking": "skills/ads-server-side-tracking",
+        "ads-test": "skills/ads-test",
+        "ads-optimize": "skills/ads-optimize"
+      },
+      "ignorar": [
+        "agents",
+        "evals"
+      ],
+      "pacote_extra": {
+        "ads-meta": [
+          "meta-audit.md",
+          "meta-ai-stack.md",
+          "meta-creative-specs.md",
+          "conversion-tracking.md",
+          "benchmarks.md"
+        ],
+        "ads-budget": [
+          "budget-allocation.md",
+          "bidding-strategies.md",
+          "benchmarks.md"
+        ],
+        "ads-creative": [
+          "platform-specs.md",
+          "meta-creative-specs.md",
+          "copy-frameworks.md",
+          "creative-source-registry.md"
+        ],
+        "ads-math": [
+          "benchmarks.md"
+        ],
+        "ads-attribution": [
+          "conversion-tracking.md"
+        ],
+        "ads-server-side-tracking": [
+          "conversion-tracking.md",
+          "compliance-requirements.md"
+        ],
+        "ads-monitor": [
+          "benchmarks.md",
+          "status-contract.md"
+        ],
+        "ads-test": [
+          "benchmarks.md"
+        ],
+        "ads-optimize": [
+          "mcp-integration.md",
+          "automation-tier-classifier.md",
+          "budget-allocation.md"
+        ]
+      }
+    },
+    "marketingskills": {
+      "repo": "coreyhaines31/marketingskills",
+      "versao": "v2.14.29",
+      "licenca": "MIT",
+      "nota_de_uso": false,
+      "skills": {
+        "ad-creative": "skills/ad-creative",
+        "copywriting": "skills/copywriting",
+        "offers": "skills/offers",
+        "marketing-psychology": "skills/marketing-psychology",
+        "ab-testing": "skills/ab-testing",
+        "product-marketing": "skills/product-marketing"
+      },
+      "ignorar": [
+        "evals"
+      ]
+    }
+  },
+  "proprias": {
+    "meta-ads-mcp": "SOPs 01 a 06 da agência",
+    "criativo": "Motor de vídeos por código (só local, fora do GitHub)"
+  }
+}

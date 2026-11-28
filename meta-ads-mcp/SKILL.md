@@ -48,3 +48,20 @@ Prompts prontos para copiar e colar: `references/prompts.md`.
 ## Como tratar cada conta
 
 Uma pasta por cliente, com o contexto que a IA não tem como adivinhar: modelo de negócio, ticket médio, margem, CPA/CPL alvo, o que já foi testado e falhou, restrições (nicho sensível, categoria especial de anúncio). Sem isso, toda análise vira genérica. Ao abrir uma conta pela primeira vez, pergunte esses dados e salve.
+
+## Skills de apoio (Claude Ads 2.x e marketingskills)
+
+Estas skills ficam na mesma pasta e entram como método, não como fluxo próprio. Leia a nota "Uso na agência" no topo de cada `ads-*`.
+
+| SOP da agência | Skill de apoio | Referência principal |
+|---|---|---|
+| 01 Auditoria | `ads-meta` | `ads/references/meta-audit.md`, `meta-ai-stack.md` |
+| 02 Criativos | `ads-creative`, `ad-creative` | `ads/references/meta-creative-specs.md` |
+| 03 Diagnóstico | `ads-monitor`, `ads-attribution` | `ads/references/conversion-tracking.md` |
+| 04 Subir campanha | `ads-optimize` (só rascunho) | `ads/references/mcp-integration.md` |
+| 05 Relatório | `ads-math` | `ads/references/benchmarks.md` |
+| 06 Rotina | `ads-monitor`, `ads-budget` | `ads/references/budget-allocation.md` |
+| Testes | `ads-test`, `ab-testing` | — |
+| Rastreamento (CAPI, mensagens) | `ads-server-side-tracking` | `ads/references/conversion-tracking.md` |
+
+O Claude Ads 2.x não dá nota de 0 a 100: a nota da conta é o health score da agência (`processos/health-score.md`). Benchmark só vale depois de conferir objetivo, região, tamanho da amostra e maturidade da conta (regra do próprio Claude Ads).

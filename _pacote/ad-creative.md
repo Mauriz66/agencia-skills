@@ -477,10 +477,10 @@ node tools/clis/google-ads.js reports get --type ad_performance --date-range las
 
 # Arquivos de referência (embutidos)
 
-Quando o texto acima mandar ler `references/<arquivo>`, use a seção com esse nome abaixo.
+Quando o texto acima mandar ler um arquivo de referência, use a seção com esse nome abaixo.
 
 
-## Arquivo: references/awareness-headlines.md
+## Arquivo: ad-creative/references/awareness-headlines.md
 
 # Awareness-Based Headline Creative
 
@@ -538,7 +538,7 @@ For each concept, provide: audience/stage assumption, distinct angle, treatment 
 Test stage/angle hypotheses before fine font changes. Compare the relevant downstream qualified outcome with the existing control, keeping offer and audience stable where possible. Strong CTR with weak qualified conversion is a reason to examine the promise and landing-page continuity, not proof of a winning headline.
 
 
-## Arquivo: references/creative-review-page.md
+## Arquivo: ad-creative/references/creative-review-page.md
 
 # The Creative Review Page
 
@@ -651,7 +651,7 @@ Keep the review page next to the markdown outputs, not instead of them: `INDEX.m
 - **Absolute image paths** — keep image paths relative so the output folder can be zipped, moved, or hosted intact.
 
 
-## Arquivo: references/creative-roadmap.md
+## Arquivo: ad-creative/references/creative-roadmap.md
 
 # The Creative Strategy Loop
 
@@ -773,7 +773,7 @@ To run this loop on a schedule (retro on the 1st, weekly refresh Mondays, daily 
 - **Scaling-state complacency** — 100% of the slate on winner variations; when the winner fatigues, the pipeline is empty
 
 
-## Arquivo: references/generative-tools.md
+## Arquivo: ad-creative/references/generative-tools.md
 
 # Generative AI Tools for Ad Creative
 
@@ -1375,7 +1375,7 @@ When generating images for ads, request the correct dimensions:
 Include these dimensions in your generation prompts to avoid needing to crop or resize.
 
 
-## Arquivo: references/hook-system.md
+## Arquivo: ad-creative/references/hook-system.md
 
 # The Hook System
 
@@ -1501,7 +1501,7 @@ Hooks inherit every grounding rule from SKILL.md: every hook cites the corpus so
 - **Marketing-voice captions** — the corpus and the niche's organic content define the vocabulary; "revolutionary formula" appears in neither
 
 
-## Arquivo: references/imessage-video-ads.md
+## Arquivo: ad-creative/references/imessage-video-ads.md
 
 # iOS-Native Reveal Video Ads (iMessage, ChatGPT, Apple Notes, AirDrop)
 
@@ -1702,7 +1702,7 @@ The one interaction-native format in the family: the hook is an **incoming AirDr
 Grounding is the same family rule: it's a dramatization of a share, not a claim that a real person actually AirDropped your product. Every claim on the transferred item is substantiated per the Grounded Inputs rules, and the exchange is never presented as a real, unprompted endorsement.
 
 
-## Arquivo: references/meta-creative-formats.md
+## Arquivo: ad-creative/references/meta-creative-formats.md
 
 # Meta Creative Format Taxonomy — Which Format to Make Next
 
@@ -1820,7 +1820,7 @@ This file is the **format map** — priority and selection. The *how-to-build* l
 *Tier list and the unicorn-vs-supporting-cast framing adapted from Dara Denney's "I Ranked 51 Meta Ad Creative Types (Tier List)"; yapper/investigation craft informed by Oren John. Patterns credited, descriptions re-expressed. Tiers reflect a point in time — Meta's algorithm and format fatigue shift; re-verify against current account data.*
 
 
-## Arquivo: references/motion-video-ads.md
+## Arquivo: ad-creative/references/motion-video-ads.md
 
 # Motion-Style Video Ads (Faceless, Fully Generated)
 
@@ -1950,7 +1950,7 @@ AI-content disclosure requirements (Meta and TikTok label AI-generated media).
 Don't fabricate statistics or testimonials in the VO; ground every claim.
 
 
-## Arquivo: references/platform-specs.md
+## Arquivo: ad-creative/references/platform-specs.md
 
 # Platform Specs Reference
 
@@ -2167,7 +2167,7 @@ When creating for multiple platforms simultaneously, start with the most restric
 This cascading approach ensures your core message works everywhere, then gets enriched for platforms that allow more space.
 
 
-## Arquivo: references/short-form-video-specs.md
+## Arquivo: ad-creative/references/short-form-video-specs.md
 
 # Short-Form Vertical Video — Production Spec & Creator Formats
 
@@ -2384,7 +2384,7 @@ For **founder-led video ads** and organic-native brand content, four narrative s
 *Vertical-video spec (safe-zone band, caption recipe, auto-sizing, organic-vs-baked audio) and the first three creator formats are distilled from Daniel Hangan's `reelclaw-templates` (built on HeyGen's HyperFrames; TikTok Sans redistributed under SIL OFL 1.1) — patterns credited, no code vendored. The tiered format library (Yapper, Investigation, David & Goliath, Authority, VSL, and the tier logic) is adapted from Dara Denney's Meta creative-type tier list; the founder / organic-vlog structures, three-capture shooting system, and 0.5–1s cut formula are adapted from Oren John's vlog + yapping playbooks — sources credited, expressed originally. Safe-zone numbers are a cross-platform worst case; re-verify against current app UI. For framework/tooling choices to actually render these, see the `video` skill.*
 
 
-## Arquivo: references/static-ad-templates.md
+## Arquivo: ad-creative/references/static-ad-templates.md
 
 # Static Ad Template Library
 
