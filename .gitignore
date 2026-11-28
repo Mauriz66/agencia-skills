@@ -1,0 +1,5 @@
+# fica só no computador: depende de motor local e cita clientes
+criativo/
+_pacote/criativo.md
+.DS_Store
+__pycache__/
