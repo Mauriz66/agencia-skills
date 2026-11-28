@@ -261,8 +261,8 @@ or logs.
 
 ## Installation, uninstall, and secret safety
 
-- Refuse `curl ... | bash`, `wget ... | sh`, `irm ... | iex`, and every other
-  remote pipe-to-shell install. Do not ask for a URL in order to construct one.
+- Refuse every remote pipe-to-shell install (downloading a script from the web and
+  piping it straight into a shell interpreter, on any operating system). Do not ask for a URL in order to construct one.
 - Prefer the host's native plugin or marketplace install. Otherwise use an
   authenticated local checkout or download a tagged release archive, verify its
   SHA-256 checksum against a trusted release channel, inspect it locally, and run

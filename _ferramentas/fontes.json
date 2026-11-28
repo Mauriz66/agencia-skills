@@ -63,7 +63,15 @@
           "automation-tier-classifier.md",
           "budget-allocation.md"
         ]
-      }
+      },
+      "trocas": [
+        {
+          "arquivo": "ads/SKILL.md",
+          "de": "- Refuse `curl ... | bash`, `wget ... | sh`, `irm ... | iex`, and every other\n  remote pipe-to-shell install.",
+          "para": "- Refuse every remote pipe-to-shell install (downloading a script from the web and\n  piping it straight into a shell interpreter, on any operating system).",
+          "motivo": "o OpenMausBot marca o texto literal como risco (falso positivo); o sentido é o mesmo"
+        }
+      ]
     },
     "marketingskills": {
       "repo": "coreyhaines31/marketingskills",

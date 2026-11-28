@@ -9,5 +9,6 @@ Versões exatas em [VERSOES.md](VERSOES.md).
 
 Alterações feitas aqui:
 - Nas skills do Claude Ads, uma nota "Uso na agência" logo depois do cabeçalho, marcada como acréscimo.
+- Trocas de texto listadas em `_ferramentas/fontes.json` (campo "trocas"), cada uma com o motivo. Hoje: uma frase da skill `ads` reescrita sem os comandos literais de "baixar e executar", com o mesmo sentido.
 - Só arquivos de texto foram copiados (scripts, testes, avaliações e agentes das fontes ficaram de fora).
 - `_pacote/` junta cada skill e suas referências num arquivo só.

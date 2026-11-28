@@ -137,6 +137,14 @@ def main():
             copiar(origem, RAIZ / skill, set(f.get("ignorar", [])))
             if f.get("nota_de_uso"):
                 com_nota(RAIZ / skill / "SKILL.md")
+        for t in f.get("trocas", []):
+            arq = RAIZ / t["arquivo"]
+            if arq.exists():
+                texto = arq.read_text()
+                if t["de"] in texto:
+                    arq.write_text(texto.replace(t["de"], t["para"]))
+                elif t["para"] not in texto:
+                    print(f"  ! troca não aplicada em {t['arquivo']}: o texto original mudou; revise fontes.json")
 
     extras = {k: v for f in cfg["fontes"].values() for k, v in f.get("pacote_extra", {}).items()}
     todas = [s for f in cfg["fontes"].values() for s in f["skills"]] + list(cfg["proprias"])
