@@ -33,7 +33,7 @@ As skills de terceiros (marketingskills e Claude Ads) vieram de repositórios ab
 ```
 python3 -I skills/_ferramentas/montar.py
 ```
-Isso recopia as pastas e refaz os pacotes. Edição feita direto aqui é sobrescrita pelo script: para mudar uma skill de forma permanente, mude a fonte ou tire o nome da lista `SKILLS` do script.
+Isso recopia as pastas e refaz os pacotes. Depois, para o GitHub ficar igual: `cd skills && git add -A && git commit -m "atualiza skills" && git push`. Edição feita direto aqui é sobrescrita pelo script: para mudar uma skill de forma permanente, mude a fonte ou tire o nome da lista `SKILLS` do script.
 
 ## Licença
 MIT. As skills de terceiros mantêm as licenças MIT originais: ver [THIRD_PARTY.md](THIRD_PARTY.md).
